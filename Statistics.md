@@ -1,6 +1,6 @@
 # Website statistics
 
-Base domain for all requests is ``megumin.love/api/``.
+Base domain for all requests is ``megumin.love/api``.
 
 ---
 
