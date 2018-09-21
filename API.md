@@ -473,7 +473,7 @@ Logout route to stop being able to access admin-only routes.
 
 ## `POST /admin/upload`
 
-Upload a new song to the website.
+Upload a new sound to the website.
 
 ### Headers
 
@@ -519,6 +519,14 @@ Output when filename is already in use:
 {
     "code": 400,
     "message": "Sound filename already in use."
+}
+```
+
+Output when no files are supplied (not applicable to this example):
+```js
+{
+    "code": 400,
+    "message": "An ogg and mp3 file must be supplied."
 }
 ```
 
