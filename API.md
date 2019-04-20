@@ -329,9 +329,10 @@ Returns data necessary for constructing the monthly click distribution chart dis
 
 ### Parameters
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key  | Description            | Format  | Example |
+| ---- | ---------------------- | ------- | ------- |
+| from | Month to begin data at | YYYY-MM | 2018-07 |
+| to   | Month to end data at   | YYYY-MM | 2018-10 |
 
 
 #### Example requests
@@ -343,14 +344,76 @@ Output:
 ```js
 [
     {
-        "clicks": 1099355,
-        "month": "2017-04"
+        "clicks": 375994,
+        "month": "2018-07"
+    },
+    // ...
+    {
+        "clicks": 22482,
+        "month": "2019-04"
+    },
+    // ...
+]
+```
+
+`/statistics/chartData?from=2018-07`
+
+Output:
+
+```js
+[
+    {
+        "clicks": 375994,
+        "month": "2018-07"
     },
     {
-        "clicks": 3652240,
-        "month": "2017-05"
+        "clicks": 266681,
+        "month": "2018-08"
     },
-// ...
+    // ...
+]
+```
+
+`/statistics/chartData?to=2018-10`
+
+Output:
+
+```js
+[
+    {
+        "clicks": 20085238,
+        "month": "2017-04"
+    },
+    // ...
+    {
+        "clicks": 334915,
+        "month": "2018-10"
+    }
+]
+```
+
+`/statistics/chartData?from=2018-07&to=2018-10`
+
+Output:
+
+```js
+[
+    {
+        "clicks": 375994,
+        "month": "2018-07"
+    },
+    {
+        "clicks": 266681,
+        "month": "2018-08"
+    },
+    {
+        "clicks": 50542260,
+        "month": "2018-09"
+    },
+    {
+        "clicks": 334915,
+        "month": "2018-10"
+    }
 ]
 ```
 
