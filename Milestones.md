@@ -1,3 +1,5 @@
+# Not applicable until release of version 8.0.0
+
 ## Adding new milestones
 
 There are two ways to add notifications, via interface or manually.
