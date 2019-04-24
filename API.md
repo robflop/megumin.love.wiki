@@ -15,9 +15,9 @@ Returns necessary data for the client to properly connect to the server, such as
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
@@ -52,9 +52,9 @@ Returns the current global counter.
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
@@ -93,18 +93,18 @@ Returns an array of objects containing the following information on all of the w
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
-| Key    | Description                                     | Format  | Example  |
-| ------ | ----------------------------------------------- | ------- | -------- |
-| source | Source a sound must be from to be returned      | String  | Season 1 |
-| equals | The exact amount of clicks a sound must have    | Integer | 51840    |
-| over   | The amount of clicks a sound must at least have | Integer | 25000    |
-| under  | The amount of clicks a sound must at max have   | Integer | 50000    |
+| Key    | Description                                     | Format     | Example  |
+| ------ | ----------------------------------------------- | ---------- | -------- |
+| source | Source a sound must be from to be returned      | Any string | Season 1 |
+| equals | The exact amount of clicks a sound must have    | Any number | 51840    |
+| over   | The amount of clicks a sound must at least have | Any number | 25000    |
+| under  | The amount of clicks a sound must at max have   | Any number | 50000    |
 
 All 3 amount filtering parameters (equals, over, under) can be used alongside each other, as well as alongside the source filter.
 
@@ -130,7 +130,7 @@ Output:
         "source": "Season 1",
         "count": 12671
     },
-    // ...
+// ...
 ]
 ```
 
@@ -177,7 +177,7 @@ Output:
 
 ## `GET /statistics`
 
-Returns an array of objects containing the website's statistics for each day.
+Returns an object containing the website's statistics, mapped by their corresponding date.
 
 ### Headers
 
@@ -187,9 +187,9 @@ Returns an array of objects containing the website's statistics for each day.
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
@@ -197,9 +197,9 @@ Returns an array of objects containing the website's statistics for each day.
 | ------ | ------------------------------------------------ | ---------- | ---------- |
 | from   | First day of statistics to be returned           | YYYY-MM-DD | 2017-05-27 |
 | to     | Last day of statistics to be returned            | YYYY-MM-DD | 2017-06-05 |
-| equals | The exact amount of clicks an entry must have    | Integer    | 684826     |
-| over   | The amount of clicks an entry must at least have | Integer    | 10000      |
-| under  | The amount of clicks an entry must at max have   | Integer    | 1000000    |
+| equals | The exact amount of clicks an entry must have    | Any number | 684826     |
+| over   | The amount of clicks an entry must at least have | Any number | 10000      |
+| under  | The amount of clicks an entry must at max have   | Any number | 1000000    |
 
 Supplying only the `from` parameter will result in the output starting at the specified date and return everything up to the latest known date.
 
@@ -218,29 +218,18 @@ All 3 amount filtering parameters (equals, over, under) can be used alongside ea
 Output:
 
 ```js
-[
-    {
-        "id": 41,
-        "date": "2017-05-27",
-        "count": 529745
-    },
-    {
-        "id": 42,
-        "date": "2017-05-28",
-        "count": 3694
-    },
-	// ...
-    {
-        "id": 49,
-        "date": "2017-06-04",
-        "count": 2214
-    },
-    {
-        "id": 50,
-        "date": "2017-06-05",
-        "count": 14534
-    }
-]
+{
+    "2017-05-27": 529745,
+    "2017-05-28": 3694,
+    "2017-05-29": 3148,
+    "2017-05-30": 3296,
+    "2017-05-31": 2725,
+    "2017-06-01": 14945,
+    "2017-06-02": 12012,
+    "2017-06-03": 1518,
+    "2017-06-04": 2214,
+    "2017-06-05": 14534
+}
 ```
 
 `/statistics?from=2017-11-26&to=2017-12-20&over=10000&under=1000000`
@@ -248,29 +237,15 @@ Output:
 Output:
 
 ```js
-[
-    {
-        "id": 224,
-        "date": "2017-11-26",
-        "count": 895102
-    },
-    {
-        "id": 227,
-        "date": "2017-11-29",
-        "count": 137571
-    },
-	// ...
-    {
-        "id": 241,
-        "date": "2017-12-13",
-        "count": 471346
-    },
-    {
-        "id": 243,
-        "date": "2017-12-15",
-        "count": 25590
-    }
-]
+{
+    "2017-11-26": 895102,
+    "2017-11-29": 137571,
+    "2017-11-30": 65460,
+    "2017-12-05": 66553,
+    "2017-12-10": 19278,
+    "2017-12-13": 471346,
+    "2017-12-15": 25590
+}
 ```
 
 `/statistics?to=2017-12-20&equals=684826`
@@ -278,107 +253,11 @@ Output:
 Output:
 
 ```js
-[
-    {
-        "id": 129,
-        "date": "2017-08-23",
-        "count": 684826
-    }
-]
+{
+    "2017-08-23": 684826
+}
 ```
 
----
-
-## `GET /statistics/milestones`
-
-Returns an array containing the website's milestones including the following information:
-- Count for said milestone to be hit
-- If the milestone has been reached in Integer type (0 or 1 for false or true respectively)
-- When the milestone was reached if yes (epoch timestamp)
-- The ID of the sound that played when the milestone was hit
-
-All additional info besides count will only be filled out if the milestone has been reached.
-If it has not been reached, a dummy 0 value is filled out for the timestamp.
-
-No milestones are activated by default, so none may exist.
-
-### Headers
-
-| Key          | Value                             |
-| ------------ | --------------------------------- |
-| Content-Type | application/x-www-form-urlencoded |
-
-### Body
-
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
-
-### Parameters
-
-| Key      | Description                                       | Format     | Example      |
-| -------- | ------------------------------------------------- | ---------- | ------------ |
-| reached  | Whether the milestone needs to have been reached  | Integer    | 0 / 1        |
-| soundID  | ID the milestone must have been reached with      | Integer    | 42           |
-
-#### Example requests
-
-`/statistics/milestones`
-
-Output:
-
-```js
-[
-	{
-		count: 100000,
-		reached: 1,
-		timestamp: 1555792165395,
-		soundID: 24
-	},
-	{
-		count: 500000,
-		reached: 1,
-		timestamp: 1556152197176,
-		soundID: 42
-	},
-	{
-		count: 1000000,
-		reached: 0,
-		timestamp: 0,
-		soundID: undefined
-	}
-]
-```
-
-`/statistics/milestones?reached=0`
-
-Output:
-
-```js
-[
-	{
-		count: 1000000,
-		reached: 0,
-		timestamp: 0,
-		soundID: undefined
-	}
-]
-```
-
-`/statistics/milestones?soundID=42`
-
-Output:
-
-```js
-[
-	{
-		count: 500000,
-		reached: 1,
-		timestamp: 1556152197176,
-		soundID: 42
-	}
-]
-```
 ---
 
 ## `GET /statistics/summary`
@@ -402,9 +281,9 @@ This summary is not available for any other time than the time of the request, b
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
@@ -434,7 +313,7 @@ Output:
 
 ## `GET /statistics/chartData`
 
-Returns an array of objects with data necessary for constructing the monthly click distribution chart displayed on the Statistics page.
+Returns data necessary for constructing the monthly click distribution chart displayed on the Statistics page.
 
 ### Headers
 
@@ -444,21 +323,16 @@ Returns an array of objects with data necessary for constructing the monthly cli
 
 ### Body
 
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
+
+### Parameters
+
 | Key | Description | Format | Example |
 | --- | ----------- | ------ | ------- |
 | --- | ----------- | ------ | ------- |
 
-### Parameters
-
-| Key    | Description             | Format  | Example    |
-| ------ | ----------------------- | ------- | ---------- |
-| from   | Month to begin data at  | YYYY-MM | 2018-07    |
-| to     | Month to end data at    | YYYY-MM | 2018-10    |
-| equals | Exact clicks in entry   | Integer | 684826     |
-| over   | Minimum clicks in entry | Integer | 10000      |
-| under  | Maximum clicks in entry | Integer | 1000000    |
-
-Parameters behave exactly like the ones for the statistics endpoint, but based on months.
 
 #### Example requests
 
@@ -469,99 +343,14 @@ Output:
 ```js
 [
     {
-        "month": "2017-04",
-        "count": 20085238
+        "clicks": 1099355,
+        "month": "2017-04"
     },
     {
-        "month": "2017-05",
-        "count": 3652240
+        "clicks": 3652240,
+        "month": "2017-05"
     },
-    {
-        "month": "2017-06",
-        "count": 179360
-    },
-    {
-        "month": "2017-07",
-        "count": 150923
-    },
-    // ...
-]
-```
-
-`/statistics/chartData?from=2018-07`
-
-Output:
-
-```js
-[
-    {
-        "month": "2018-07",
-        "count": 375994
-    },
-    {
-        "month": "2018-08",
-        "count": 266681
-    },
-    {
-        "month": "2018-09",
-        "count": 50542260
-    },
-    {
-        "month": "2018-10",
-        "count": 334915
-    },
-    // ...
-]
-```
-
-`/statistics/chartData?to=2018-10`
-
-Output:
-
-```js
-[
-    {
-        "month": "2017-04",
-        "count": 20085238
-    },
-    {
-        "month": "2017-05",
-        "count": 3652240
-    },
-    // ...
-    {
-        "month": "2018-09",
-        "count": 50542260
-    },
-    {
-        "month": "2018-10",
-        "count": 334915
-    }
-]
-```
-
-`/statistics/chartData?from=2018-07&to=2018-10`
-
-Output:
-
-```js
-[
-    {
-        "month": "2018-07",
-        "count": 375994
-    },
-    {
-        "month": "2018-08",
-        "count": 266681
-    },
-    {
-        "month": "2018-09",
-        "count": 50542260
-    },
-    {
-        "month": "2018-10",
-        "count": 334915
-    }
+// ...
 ]
 ```
 
@@ -581,9 +370,9 @@ Admin routes can be accessed by providing an Authorization header, so this is us
 
 ### Body
 
-| Key   | Description                                       | Format | Example |
-| ----- | ------------------------------------------------- | ------ | ------- |
-| token | The auth token configured in the website settings | String | mytoken |
+| Key   | Description                                       | Format     |
+| ----- | ------------------------------------------------- | ---------- |
+| token | The auth token configured in the website settings | Any string |
 
 ### Parameters
 
@@ -647,16 +436,15 @@ Logout route that disables access to admin-only routes upon use.
 
 ### Headers
 
-| Key           | Value                             |
-| ------------- | --------------------------------- |
-| Content-Type  | application/x-www-form-urlencoded |
-| Authorization | Configured admin token            |
+| Key          | Value                             |
+| ------------ | --------------------------------- |
+| Content-Type | application/x-www-form-urlencoded |
 
 ### Body
 
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
+| Key | Description | Format |
+| --- | ----------- | ------ |
+| --- | ----------- | ------ |
 
 ### Parameters
 
@@ -677,47 +465,7 @@ Logout route that disables access to admin-only routes upon use.
 
 ---
 
-## `POST /admin/notification`
-
-Send site-wide notifications to everyone viewing the website.
-
-### Headers
-
-| Key          | Value                             |
-| ------------ | --------------------------------- |
-| Content-Type | application/x-www-form-urlencoded |
-
-### Body
-
-| Key      | Description                            | Format  | Example |
-| -------- | -------------------------------------- | ------- | ------- |
-| text     | Notification text to display           | String  | hello!  |
-| duration | Duration (seconds) of the notification | Integer | 5       |
-
-### Parameters
-
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
-
-#### Example requests
-
-`/admin/notification` with:
-- text `test notification`
-- duration `3`
-
-Output:
-
-```js
-{
-    "code": 200,
-    "message": "Notification sent."
-}
-```
-
----
-
-## `POST /admin/sounds/upload`
+## `POST /admin/upload`
 
 Upload a new sound to the website.
 
@@ -729,16 +477,12 @@ Upload a new sound to the website.
 
 ### Body
 
-| Key          | Description                                             | Type    | Example  |
-| ------------ | ------------------------------------------------------- | ------- | -------- |
-| file         | Sound file (mp3) that contains the sound to be played   | File    | -------- |
-| filename     | Filename the sound file should be saved under           | Text    | laugh    |
-| displayname  | Name the sound should be displayed under on the website | Text    | hahaha   |
-| source       | Origin of the soundclip (i.e. Season, OVA, Movie, etc)  | Text    | Season 2 |
-| count*       | Preset count of the sound (defaults to 0)               | Integer | 5000     |
-| association* | Association for the soundclip (for specials)            | Text    | goddess  |
-
-\* Optional parameter
+| Key         | Description                                                 | Type |
+| ----------- | ----------------------------------------------------------- | ---- |
+| file        | The sound file (mp3) that contains the sound to be played   | File |
+| filename    | The filename the sound file should be saved under           | Text |
+| displayname | The name the sound should be displayed under on the website | Text |
+| source      | The origin of the soundclip (i.e. Season, OVA, Movie, etc)  | Text |
 
 ### Parameters
 
@@ -748,13 +492,11 @@ Upload a new sound to the website.
 
 #### Example requests
 
-`/admin/sounds/upload` with:
-- file `test.mp3`
-- filename `laugh`
-- displayname `hahaha`
-- source `Season 2`
-- count `null`
-- association `null`
+`/admin/upload` with:
+- file including `test.mp3`
+- filename `testfilename`
+- displayname `testdisplayname`
+- source `testsource`
 
 Output when there is no error:
 
@@ -763,12 +505,11 @@ Output when there is no error:
     "code": 200,
     "message": "Sound successfully uploaded.",
     "sound": {
-        "id": 42,
-        "filename": "laugh",
-        "displayname": "hahaha",
-        "source": "Season 2",
-		"count": 0,
-		"association": null
+        "id": 60,
+        "filename": "testfilename",
+        "displayname": "testdisplayname",
+        "source": "testsource",
+        "count": 0
     }
 }
 ```
@@ -782,30 +523,19 @@ Output when filename is already in use:
 }
 ```
 
-Output when either no file or a non-mp3 file is provided:
-
+Output when a file with different extension than mp3 is submitted:
 ```js
 {
     "code": 400,
-    "message": "An mp3 file must be provided."
+    "message": "Only mp3 files are accepted."
 }
 ```
 
-Output when not all mandatory properties are provided:
-
+Output when no file is supplied (not applicable to this example):
 ```js
 {
-	"code": 400,
-	"message": "Filename, displayname and source values must be provided."
-}
-```
-
-Output when count is provided but not of integer type:
-
-```js
-{
-	"code": 400,
-	"message": "Count must be an integer if provided."
+    "code": 400,
+    "message": "An mp3 file must be supplied."
 }
 ```
 
@@ -820,7 +550,7 @@ Output for other errors:
 
 ---
 
-## `PATCH /admin/sounds/modify`
+## `PATCH /admin/rename`
 
 Modify an existing sound on the website.
 
@@ -832,17 +562,12 @@ Modify an existing sound on the website.
 
 ### Body
 
-| Key         | Description     | Format  | Example   |
-| ----------- | --------------- | ------- | --------- |
-| id          | Target sound ID | Integer | 42        |
-| filename    | New filename    | String  | explosion |
-| displayname | New displayname | String  | Boom!     |
-| source      | New source      | String  | Movie 1   |
-| count       | New count       | Integer | 5000      |
-| association | New association | String  | crimson   |
-
-All parameters are optional, but at least any one besides the ID must be provided.
-Parameters that are not provided will remain unchanged.
+| Key            | Description                                | Format     |
+| -------------- | ------------------------------------------ | ---------- |
+| oldFilename    | Old filename of the sound to be renamed    | Any string |
+| newFilename    | New filename of the sound to be renamed    | Any string |
+| newDisplayname | New displayname of the sound to be renamed | Any string |
+| newSource      | New source of the sound to be renamed      | Any string |
 
 ### Parameters
 
@@ -852,61 +577,33 @@ Parameters that are not provided will remain unchanged.
 
 #### Example requests
 
-`/admin/sounds/modify` with:
-- id `42`
-- filename `explosion`
-- displayname `Boom!`
-- source `Movie 1`
+`/admin/rename` with:
+- oldFilename `testfilename`
+- newFilename `newtestfilename`
+- newDisplayname `newtestdisplayname`
+- newSource `newtestsource`
 
 Output when there is no error:
 
 ```js
 {
     "code": 200,
-    "message": "Sound successfully modified.",
+    "message": "Sound successfully renamed.",
     "sound": {
         "id": 60,
-        "filename": "explosion",
-        "displayname": "Boom!",
-        "source": "Movie 1",
-		"count": 0,
-		"association": null
+        "filename": "newtestfilename",
+        "displayname": "newtestdisplayname",
+        "source": "newtestsource",
+        "count": 0
     }
 }
 ```
 
-Output when the requested sound (ID) was not found:
+Output when the requested sound (oldFilename) was not found:
 ```js
 {
     "code": 404,
     "message": "Sound not found."
-}
-```
-
-Output when count is provided but not of integer type:
-
-```js
-{
-	"code": 400,
-	"message": "Count must be an integer if provided."
-}
-```
-
-Output when no property to modify is provided:
-
-```js
-{
-	"code": 400,
-	"message": "At least one property to modify must be provided."
-}
-```
-
-Output when filename or count are provided as empty strings:
-
-```js
-{
-	"code": 400,
-	"message": "Filename and count may not be an empty string."
 }
 ```
 
@@ -921,7 +618,7 @@ Output for misc. errors:
 
 ---
 
-## `DELETE /admin/sounds/delete`
+## `DELETE /admin/delete`
 
 Delete an existing sound from the website.
 
@@ -933,9 +630,9 @@ Delete an existing sound from the website.
 
 ### Body
 
-| Key | Description                   | Format  | Example |
-| --- | ----------------------------- | ------- | ------- |
-| id  | ID of the sound to be deleted | Integer | 42      |
+| Key      | Description                         | Format     |
+| -------- | ----------------------------------- | ---------- |
+| filename | Filename of the sound to be deleted | Any string |
 
 ### Parameters
 
@@ -945,8 +642,8 @@ Delete an existing sound from the website.
 
 #### Example requests
 
-`/admin/sounds/delete` with:
-- id `42`
+`/admin/upload` with:
+- filename `newtestfilename`
 
 Output when there is no error:
 
@@ -955,17 +652,16 @@ Output when there is no error:
     "code": 200,
     "message": "Sound successfully deleted.",
     "sound": {
-        "id": 42,
-        "filename": "explosion",
-        "displayname": "Boom!",
-        "source": "Movie 1",
-		"count": 0,
-		"association": null
+        "id": 60,
+        "filename": "newtestfilename",
+        "displayname": "newtestdisplayname",
+        "source": "newtestsource",
+        "count": 0
     }
 }
 ```
 
-Output when the requested sound (ID) was not found:
+Output when the requested sound (filename) was not found:
 ```js
 {
     "code": 404,
@@ -981,243 +677,3 @@ Output for other errors:
     "message": "An unexpected error occurred."
 }
 ```
-
----
-
-## `POST /admin/milestones/add`
-
-Add a new milestone to the site.
-
-### Headers
-
-| Key          | Value                             |
-| ------------ | --------------------------------- |
-| Content-Type | application/x-www-form-urlencoded |
-
-### Body
-
-| Key       | Description                                         | Type    | Example       |
-| --------- | --------------------------------------------------- | ------- | ------------- |
-| count     | The count at which the milestone is reached         | Integer | 1000000       |
-| reached   | Integer whether the milestone has been reached      | Integer | 0 / 1         |
-| timestamp | Unix time of when the timestamp was reached         | Integer | 1555847635067 |
-| soundID   | ID of sound that played when milestone was reached  | Integer | 42            |
-
-All values except `count` are optional and will be filled out once the milestone is reached.
-
-### Parameters
-
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
-
-#### Example requests
-
-`/admin/milestones/add` with:
-- count `1000000`
-
-Output when there is no error:
-
-```js
-{
-    "code": 200,
-    "message": "Milestone successfully added.",
-    "milestone": {
-        "id": 5,
-        "count": 1000000,
-        "reached": 0,
-        "timestamp": null,
-        "soundID": null
-    }
-}
-```
-
-Output when milestone with same count already exists:
-
-```js
-{
-    "code": 400,
-    "message": "Milestone with submitted count already exists."
-}
-```
-
-Output when no count is provided:
-
-```js
-{
-	"code": 400,
-	"message": "Milestone count must be provided."
-}
-```
-
-Output when count is not an integer:
-
-```js
-{
-	"code": 400,
-	"message": "Milestone count must be an integer."
-}
-```
-
-Output when reached status is provided outside of 0 or 1 Boolean integer values:
-
-```js
-{
-	"code": 400,
-	"message": "Milestone reached status must be an integer of either 0 or 1 if provided."
-}
-```
-
-Output when any other value is provided but not in Integer format:
-```js
-{
-	"code": 400,
-	"message": "Milestone reached status, timestamp and soundID must be an integer if provided."
-}
-```
-
-Output for other errors:
-
-```js
-{
-    "code": 500,
-    "message": "An unexpected error occurred."
-}
-```
-
----
-
-## `PATCH /admin/milestones/modify`
-
-Modify an existing sound on the website.
-
-### Headers
-
-| Key          | Value                             |
-| ------------ | --------------------------------- |
-| Content-Type | application/x-www-form-urlencoded |
-
-### Body
-
-| Key       | Description                                                | Format  | Example         |
-| ----------| ---------------------------------------------------------- | ------- | --------------- |
-| id        | ID of the milestone to modify                              | Integer | 5               |
-| count     | New clicks count the milestone is for                      | Integer | 2000000         |
-| reached   | New status as to whether the milestone has been reached    | Integer | 0 / 1           |
-| timestamp | New unix timestamp for when the milestone was reached      | Integer | 1550247538345   |
-| soundID   | New ID of the sound that played when milestone was reached | Integer | 39              |
-
-ID parameter is mandatory, all others are optional, but at least one must be filled out.
-
-### Parameters
-
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
-
-#### Example requests
-
-`/admin/milestones/modify` with:
-- id `5`
-- count `2000000`
-- reached `1`
-- timestamp `1550247538345`
-- soundID `39`
-
-Output when there is no error:
-
-```js
-{
-    "code": 200,
-    "message": "Milestone successfully modified.",
-    "milestone": {
-        "id": 5,
-        "count": 2000000,
-        "reached": 1,
-        "timestamp": 1550247538345,
-        "soundID": 39
-    }
-}
-```
-
-Output when the requested milestone (ID) was not found:
-```js
-{
-    "code": 404,
-    "message": "Milestone not found."
-}
-```
-
-Output for when no property to modify was submitted (i.e. only ID):
-```js
-{
-	"code": 400,
-	"message": "At least one property to modify must be provided."
-}
-```
-
-Other responses (misc errors, wrong types for other properties) behave just like with adding milestones.
-
----
-
-## `DELETE /admin/milestones/delete`
-
-Delete an existing milestone from the website.
-
-### Headers
-
-| Key          | Value                             |
-| ------------ | --------------------------------- |
-| Content-Type | application/x-www-form-urlencoded |
-
-### Body
-
-| Key | Description                       | Format  | Example |
-| --- | --------------------------------- | --------| ------- |
-| id  | ID of the milestone to be deleted | Integer | 39      |
-
-### Parameters
-
-| Key | Description | Format | Example |
-| --- | ----------- | ------ | ------- |
-| --- | ----------- | ------ | ------- |
-
-#### Example requests
-
-`/admin/milestones/delete` with:
-- id `5`
-
-Output when there is no error:
-
-```js
-{
-    "code": 200,
-    "message": "Milestone successfully deleted.",
-    "milestone": {
-        "id": 5,
-        "count": 2000000,
-        "reached": 1,
-        "timestamp": 1550247538345,
-        "soundID": 39
-    }
-}
-```
-
-Output when the requested milestone (ID) was not found:
-```js
-{
-    "code": 404,
-    "message": "Milestone not found."
-}
-```
-
-Output for other errors:
-
-```js
-{
-    "code": 500,
-    "message": "An unexpected error occurred."
-}
-```
-
----
