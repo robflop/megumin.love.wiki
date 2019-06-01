@@ -13,13 +13,13 @@ Then, navigate to the themes array (`const themes = [...]`) and add a new theme 
 This object should look like the other ones, so for example a new theme object could be:
 
 ```js
-        {
-            name: 'vanir', stylesheet: 'vanir', sidebar: 'vanir_sidebar', title: 'Vanir',
-            backgrounds: [
-                { filename: 'vanir_shrewd_businessman', displayname: 'Shrewd Businessman' },
-                { filename: 'vanir_second_background', displayname: 'Second background' }
-            ]
-        },
+{
+    name: 'vanir', stylesheet: 'vanir', sidebar: 'vanir_sidebar', title: 'Vanir',
+    backgrounds: [
+        { filename: 'vanir_shrewd_businessman', displayname: 'Shrewd Businessman' },
+        { filename: 'vanir_second_background', displayname: 'Second background' }
+    ]
+},
 ```
 
 The `name` property describes which name the theme will be saved under, and which theme name you need to assign sounds that should show up when a background of this theme is selected.
