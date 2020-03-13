@@ -1,7 +1,16 @@
-# API Documentation
+# Misc
+
+- [Archived sounds](https://github.com/robflop/megumin.love/wiki/Archived-sounds)
+- [Configuration](https://github.com/robflop/megumin.love/wiki/Configuration)
+- [Custom sounds](https://github.com/robflop/megumin.love/wiki/Custom-sounds)
+- [Milestones](https://github.com/robflop/megumin.love/wiki/Milestones)
+- [Proxy](https://github.com/robflop/megumin.love/wiki/Proxy)
+- [Soundclip sources](https://github.com/robflop/megumin.love/wiki/Soundclip-sources)
+- [Themes](https://github.com/robflop/megumin.love/wiki/Themes)
+
+# API
 
 ## Admin
----
 
 - [Configuration](https://github.com/robflop/megumin.love/wiki/AdminGeneral)
   - [/admin/config](https://github.com/robflop/megumin.love/wiki/GetConfig)
@@ -28,7 +37,6 @@
   - [/admin/sounds/upload](https://github.com/robflop/megumin.love/wiki/PostSoundUpload)
 
 ## General routes
----
 
 - [/counter](https://github.com/robflop/megumin.love/wiki/GetCounter)
 - [/meta](https://github.com/robflop/megumin.love/wiki/GetMeta)
@@ -36,12 +44,10 @@
 - [/login](https://github.com/robflop/megumin.love/wiki/PostLogin)
 
 ## Sounds routes
----
 
 - [/sounds](https://github.com/robflop/megumin.love/wiki/GetSounds)
 
 ## Statistics routes
----
 
 - [/statistics/chartData](https://github.com/robflop/megumin.love/wiki/GetChartData)
 - [/statistics/milestones](https://github.com/robflop/megumin.love/wiki/GetMilestones)
